@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Регистрация - Django Public Blog</title>
+    <link rel="stylesheet" href="{{ STATIC_URL }}css/auth.css">
+</head>
+<body class="auth-page">
+    <div class="header">
+        <a href="/" class="home-link">← На главную</a>
+        <img src="{{ STATIC_URL }}img/dpb-logo.png" alt="Логотип" />
+    </div>
+    
+    <div class="auth-container">
+        <h1>Регистрация</h1>
+        
+        {% if errors %}
+        <div class="errors">
+            <ul>
+                {% for error in errors %}
+                <li>{{ error }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endif %}
+        
+        <form method="POST" class="auth-form">
+            {% csrf_token %}
+            <div class="form-group">
+                <label for="username">Имя пользователя:</label>
+                <input type="text" 
+                       name="username" 
+                       id="username" 
+                       placeholder="Введите имя пользователя" 
+                       value="{{ username }}"
+                       class="form-control">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email:</label>
+                <input type="email" 
+                       name="email" 
+                       id="email" 
+                       placeholder="Введите email" 
+                       value="{{ email }}"
+                       class="form-control">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Пароль:</label>
+                <input type="password" 
+                       name="password" 
+                       id="password" 
+                       placeholder="Введите пароль"
+                       class="form-control">
+            </div>
+            
+            <div class="form-group">
+                <label for="password2">Подтверждение пароля:</label>
+                <input type="password" 
+                       name="password2" 
+                       id="password2" 
+                       placeholder="Повторите пароль"
+                       class="form-control">
+            </div>
+            
+            <button type="submit" class="submit-btn">Зарегистрироваться</button>
+        </form>
+        
+        <div class="auth-links">
+            <p>Уже есть аккаунт? <a href="/login/">Войдите</a></p>
+        </div>
+    </div>
+</body>
+</html>

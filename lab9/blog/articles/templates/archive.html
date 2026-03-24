@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Коллективный блог</title>
+    <link rel="stylesheet" href="{{ STATIC_URL }}css/article.css">
+</head>
+<body class="archive" style="width: 960px; margin: 0 auto; background: white;">
+    <div class="header" style="width: 960" >
+        <div class="header-content">
+            <div class="header-text-area">
+                <div class="service-title">Коллективный блог</div>
+                <div class="header-links">
+                    {% if user.is_authenticated %}
+                        <span class="user-name">Привет, {{ user.username }}!</span>
+                        <a href="/logout/" class="logout-link">Выйти</a>
+                    {% else %}
+                        <a href="/login/" class="login-link">Вход</a>
+                        <a href="/register/" class="register-link">Регистрация</a>
+                    {% endif %}
+                    <a href="/article/new/" class="new-post-link">Новая статья</a>
+                    <a href="#" id="toggle-all-posts" class="all-posts-link">Свернуть все</a>
+                </div>
+            </div>
+            <div class="icons-for-parallax">
+                <img class="icon-for-parallax-first" src="{{ STATIC_URL }}img/dpb-logo.png" alt="иконка">
+                <img class="icon-for-parallax-second" src="{{ STATIC_URL }}img/dpb-logo.png" alt="иконка">
+                <img class="icon-for-parallax-third" src="{{ STATIC_URL }}img/dpb-logo.png" alt="иконка">
+            </div>
+        </div>
+        <div class="logo-wrapper">
+            <img class="logo" src="{{ STATIC_URL }}img/dpb-logo.png" alt="Логотип">
+        </div>
+    </div>
+
+    <div class="archive">
+        {% for post in posts %}
+        <div class="one-post">
+            <div class="post-header">
+                <h2 class="post-title">
+                    <a href="/article/{{ post.id }}/">{{ post.title }}</a>
+                </h2>
+                <p class="fold-button">свернуть</p>
+            </div>
+            <div class="article-info">
+                <div class="article-author">{{ post.author.username }}</div>
+                <div class="article-created-date">{{ post.created_date }}</div>
+            </div>
+            <p class="article-text">{{ post.get_excerpt }}</p>
+            <div class="one-post-shadow"></div>
+        </div>
+        {% endfor %}
+    </div>
+
+    <script src="{{ STATIC_URL }}js/jquery.js"></script>
+    <script src="{{ STATIC_URL }}js/helloworld.js"></script>
+    <script src="{{ STATIC_URL }}js/fold-post.js"></script>
+    <script src="{{ STATIC_URL }}js/highlight-post.js"></script>
+    <script src="{{ STATIC_URL }}js/parallax.js"></script>
+    <script src="{{ STATIC_URL }}js/toggle-all.js"></script>
+</body>
+</html>
